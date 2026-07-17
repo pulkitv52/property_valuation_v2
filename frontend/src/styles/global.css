@@ -1,0 +1,199 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 40 45% 95%;
+    --foreground: 222.2 47.4% 11.2%;
+    --card: 0 0% 100%;
+    --card-foreground: 222.2 47.4% 11.2%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222.2 47.4% 11.2%;
+    --primary: 210 73% 22%; /* Deep Prussian Blue #0f3860 */
+    --primary-foreground: 210 40% 98%;
+    --secondary: 210 40% 96.1%;
+    --secondary-foreground: 222.2 47.4% 11.2%;
+    --muted: 210 40% 96.1%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+    --accent: 174 84% 31%; /* Royal Emerald/Teal #0d9488 */
+    --accent-foreground: 222.2 47.4% 11.2%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 210 73% 22%;
+    --radius: 1rem;
+  }
+
+  .dark {
+    --background: 220 20% 8%;
+    --foreground: 210 40% 98%;
+    --card: 220 20% 12%;
+    --card-foreground: 210 40% 98%;
+    --popover: 220 20% 10%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 200 95% 65%; /* Sky blue for dark mode contrast */
+    --primary-foreground: 222.2 47.4% 11.2%;
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+    --accent: 162 80% 50%; /* Bright emerald for dark mode contrast */
+    --accent-foreground: 210 40% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 200 95% 65%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', sans-serif;
+  }
+  h1, h2, h3, h4, h5, h6, .font-heading {
+    font-family: 'Outfit', sans-serif;
+    @apply font-semibold tracking-tight text-slate-900 dark:text-white;
+  }
+}
+
+/* West Bengal Gov Tri-color bar */
+.gov-tricolor-bar {
+  height: 5px;
+  width: 100%;
+  background: linear-gradient(to right, #ff9933 33.3%, #ffffff 33.3%, #ffffff 66.6%, #138808 66.6%);
+  border-radius: 4px 4px 0 0;
+}
+
+/* Premium card glow effects */
+.card-glow-blue {
+  box-shadow: 0 4px 20px -2px rgba(15, 56, 96, 0.06), 0 2px 6px -1px rgba(15, 56, 96, 0.02);
+  border: 1px solid rgba(15, 56, 96, 0.15) !important;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.card-glow-blue:hover {
+  box-shadow: 0 12px 30px -4px rgba(15, 56, 96, 0.18), 0 4px 10px -2px rgba(15, 56, 96, 0.08);
+  border: 1px solid rgba(15, 56, 96, 0.3) !important;
+  transform: translateY(-2px);
+}
+
+.card-glow-green {
+  box-shadow: 0 4px 20px -2px rgba(13, 148, 136, 0.06), 0 2px 6px -1px rgba(13, 148, 136, 0.02);
+  border: 1px solid rgba(13, 148, 136, 0.15) !important;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.card-glow-green:hover {
+  box-shadow: 0 12px 30px -4px rgba(13, 148, 136, 0.18), 0 4px 10px -2px rgba(13, 148, 136, 0.08);
+  border: 1px solid rgba(13, 148, 136, 0.3) !important;
+  transform: translateY(-2px);
+}
+
+.card-glow-gold {
+  box-shadow: 0 4px 20px -2px rgba(217, 119, 6, 0.06), 0 2px 6px -1px rgba(217, 119, 6, 0.02);
+  border: 1px solid rgba(217, 119, 6, 0.15) !important;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.card-glow-gold:hover {
+  box-shadow: 0 12px 30px -4px rgba(217, 119, 6, 0.18), 0 4px 10px -2px rgba(217, 119, 6, 0.08);
+  border: 1px solid rgba(217, 119, 6, 0.3) !important;
+  transform: translateY(-2px);
+}
+
+/* Sidebar navigation hover indicator slide-in */
+.nav-link-item {
+  position: relative;
+  overflow: hidden;
+}
+.nav-link-item::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 15%;
+  height: 70%;
+  width: 3px;
+  border-radius: 9999px;
+  background-color: hsl(var(--accent));
+  transform: scaleY(0);
+  transition: transform 0.2s ease;
+}
+.nav-link-item:hover::before {
+  transform: scaleY(1);
+}
+.nav-link-item-active::before {
+  transform: scaleY(1) !important;
+}
+
+/* Glassmorphism utility for modern look */
+.glass {
+  @apply bg-white/60 dark:bg-slate-900/60 backdrop-blur-xl border border-white/30 dark:border-slate-800/30 shadow-xl;
+}
+
+.glass-panel {
+  @apply bg-white/40 dark:bg-slate-900/40 backdrop-blur-lg border border-white/20 dark:border-slate-800/20 rounded-2xl shadow-lg;
+}
+
+/* Base structural layout classes for smooth refactoring */
+.app-shell {
+  @apply min-h-screen flex flex-col lg:flex-row bg-transparent relative z-10;
+}
+
+.app-sidebar {
+  @apply w-full lg:w-72 lg:flex-shrink-0 p-6 flex flex-col gap-8 border-r border-border/50 bg-white/40 dark:bg-slate-900/40 backdrop-blur-md z-10 sticky top-0 lg:h-screen overflow-y-auto;
+}
+
+.app-main {
+  @apply flex-1 p-6 lg:p-10 overflow-y-auto w-full relative;
+}
+
+/* Government Scale Background Pattern and Animations */
+.bg-grid-dots {
+  background-image: radial-gradient(currentColor 1.2px, transparent 1.2px);
+  background-size: 24px 24px;
+}
+
+@keyframes slow-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes slow-spin-reverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+.animate-slow-spin {
+  animation: slow-spin 300s linear infinite;
+}
+
+.animate-slow-spin-reverse {
+  animation: slow-spin-reverse 240s linear infinite;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  @apply bg-muted-foreground/30 rounded-full;
+}
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-muted-foreground/50;
+}
